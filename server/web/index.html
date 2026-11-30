@@ -3,38 +3,63 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PC Monitoring System — Панель управления</title>
+  <title>Общая сводка — PC Monitoring System</title>
   <link rel="icon" href="/assets/icon.png" type="image/png" />
   <link rel="stylesheet" href="/static/style.css" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
   <header>
-    <div class="brand">
+    <a href="/" class="brand">
       <img src="/assets/icon.png" alt="Logo" onerror="this.style.display='none'" />
       <h1>PC Monitoring System</h1>
-    </div>
-    <div class="status-pill" id="lastUpdate">Обновление каждые 3 сек...</div>
+    </a>
+    <nav>
+      <a href="/" class="nav-link active">Общая сводка</a>
+      <a href="/machine" class="nav-link">Узлы подробно</a>
+      <a href="/alerts" class="nav-link">Предупреждения</a>
+    </nav>
+    <div class="status-pill" id="lastUpdate">Загрузка...</div>
   </header>
 
-  <h2>Узлы в сети</h2>
-  <div class="machines-grid" id="machinesGrid"></div>
-
-  <div class="main-layout">
-    <div class="panel">
-      <h2 id="chartTitle">Телеметрия узла</h2>
-      <div class="charts-grid">
-        <div class="chart-wrap"><canvas id="loadChart"></canvas></div>
-        <div class="chart-wrap"><canvas id="netChart"></canvas></div>
-      </div>
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <span>Всего узлов в сети</span>
+      <strong id="kpiTotal">—</strong>
     </div>
-
-    <div class="panel">
-      <h2>Журнал предупреждений (pc_alerts)</h2>
-      <div class="alerts-list" id="alertsList"></div>
+    <div class="kpi-card green">
+      <span>В сети (Online)</span>
+      <strong id="kpiOnline">—</strong>
+    </div>
+    <div class="kpi-card red">
+      <span>Не в сети (Offline)</span>
+      <strong id="kpiOffline">—</strong>
+    </div>
+    <div class="kpi-card accent">
+      <span>Средняя загрузка CPU</span>
+      <strong id="kpiCpu">—</strong>
+    </div>
+    <div class="kpi-card accent">
+      <span>Средняя загрузка RAM</span>
+      <strong id="kpiRam">—</strong>
+    </div>
+    <div class="kpi-card amber">
+      <span>Активные алерты</span>
+      <strong id="kpiAlerts">—</strong>
     </div>
   </div>
 
-  <script src="/static/app.js"></script>
+  <div class="toolbar">
+    <div class="btn-group" id="filterGroup">
+      <button class="btn active" data-filter="all">Все узлы</button>
+      <button class="btn" data-filter="online">Online</button>
+      <button class="btn" data-filter="offline">Offline</button>
+      <button class="btn" data-filter="alerts">С предупреждениями</button>
+    </div>
+    <input type="text" id="searchInput" class="input-control" placeholder="Поиск по имени ПК..." />
+  </div>
+
+  <div class="machines-grid" id="machinesGrid"></div>
+
+  <script src="/static/overview.js"></script>
 </body>
 </html>
