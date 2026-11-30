@@ -1,0 +1,23 @@
+.venv/
+venv/
+env/
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Настройки IDE (PyCharm, VS Code)
+.idea/
+
+# Локальные конфигурации с уникальным machine_id и паролями
+agent/config.json
+.env
+
+build/
+dist/
+*.spec
+
+*.log
+Thumbs.db
+desktop.ini
