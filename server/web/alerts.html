@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Предупреждения — PC Monitoring System</title>
+  <link rel="icon" href="/assets/icon.png" type="image/png" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <a href="/" class="brand">
+      <img src="/assets/icon.png" alt="Logo" onerror="this.style.display='none'" />
+      <h1>PC Monitoring System</h1>
+    </a>
+    <nav>
+      <a href="/" class="nav-link">Общая сводка</a>
+      <a href="/machine" class="nav-link">Узлы подробно</a>
+      <a href="/alerts" class="nav-link active">Предупреждения</a>
+    </nav>
+    <div class="status-pill" id="lastUpdate">Загрузка...</div>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi-card amber">
+      <span>Активные (нерешённые)</span>
+      <strong id="statUnresolved">—</strong>
+    </div>
+    <div class="kpi-card red">
+      <span>За сегодня</span>
+      <strong id="statToday">—</strong>
+    </div>
+    <div class="kpi-card accent">
+      <span>За последние 7 дней</span>
+      <strong id="statWeek">—</strong>
+    </div>
+    <div class="kpi-card">
+      <span>За последние 30 дней</span>
+      <strong id="statMonth">—</strong>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Динамика предупреждений за последние 7 дней</h2>
+    <div class="chart-wrap" style="height: 200px;">
+      <canvas id="alertsBarChart"></canvas>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="toolbar">
+      <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <select id="machineFilter" class="select-control">
+          <option value="">Все узлы</option>
+        </select>
+        <label style="font-size:13px; color:var(--muted); display:flex; align-items:center; gap:6px; cursor:pointer;">
+          <input type="checkbox" id="onlyUnresolvedCheck" />
+          Только нерешённые
+        </label>
+      </div>
+      <button class="btn" id="resolveAllBtn">Отметить все как решённые</button>
+    </div>
+
+    <div class="alerts-list" id="alertsList"></div>
+  </div>
+
+  <script src="/static/alerts.js"></script>
+</body>
+</html>
