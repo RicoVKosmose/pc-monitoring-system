@@ -18,7 +18,11 @@
       <a href="/machine" class="nav-link">Узлы подробно</a>
       <a href="/alerts" class="nav-link">Предупреждения</a>
     </nav>
-    <div class="status-pill" id="lastUpdate">Загрузка...</div>
+    <div class="header-actions">
+      <div class="status-pill" id="lastUpdate">Загрузка...</div>
+       <span class="user-badge" id="currentUser"></span>
+       <button class="logout-btn" id="logoutBtn" title="Завершить сеанс">Выйти</button>
+    </div>
   </header>
 
   <div class="kpi-grid">
@@ -61,5 +65,6 @@
   <div class="machines-grid" id="machinesGrid"></div>
 
   <script src="/static/overview.js"></script>
+  <script src="/static/auth.js"></script>
 </body>
 </html>
