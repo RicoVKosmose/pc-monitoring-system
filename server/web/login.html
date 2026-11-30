@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Вход в систему — PC Monitoring System</title>
+  <link rel="icon" href="/assets/icon.png" type="image/png" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="stylesheet" href="/static/login.css" />
+</head>
+<body>
+  <div class="login-card">
+    <div class="login-header">
+      <img src="/assets/icon.png" alt="Logo" onerror="this.style.display='none'" />
+      <div>
+        <h1>PC Monitoring System</h1>
+        <p>Авторизация администратора</p>
+      </div>
+    </div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="username">Логин</label>
+        <input type="text" id="username" class="input-control" required autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label for="password">Пароль</label>
+        <input type="password" id="password" class="input-control" required autocomplete="current-password" />
+      </div>
+      <button type="submit" class="submit-btn">Войти в панель</button>
+      <div class="error-msg" id="errorMsg"></div>
+    </form>
+  </div>
+
+  <script src="/static/login.js"></script>
+</body>
+</html>
