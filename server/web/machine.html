@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Детализация узла — PC Monitoring System</title>
+  <link rel="icon" href="/assets/icon.png" type="image/png" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <a href="/" class="brand">
+      <img src="/assets/icon.png" alt="Logo" onerror="this.style.display='none'" />
+      <h1>PC Monitoring System</h1>
+    </a>
+    <nav>
+      <a href="/" class="nav-link">Общая сводка</a>
+      <a href="/machine" class="nav-link active">Узлы подробно</a>
+      <a href="/alerts" class="nav-link">Предупреждения</a>
+    </nav>
+    <div class="status-pill" id="lastUpdate">Загрузка...</div>
+  </header>
+
+  <div class="toolbar">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <select id="machineSelect" class="select-control"></select>
+      <span id="machineStatusBadge" class="badge offline">OFFLINE</span>
+    </div>
+    <div class="btn-group" id="rangeGroup">
+      <button class="btn active" data-range="15m">15 минут</button>
+      <button class="btn" data-range="1h">1 час</button>
+      <button class="btn" data-range="24h">24 часа</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Аппаратная конфигурация и состояние</h2>
+    <div class="specs-grid" id="specsGrid"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Динамика нагрузки и сети</h2>
+    <div class="charts-grid">
+      <div class="chart-wrap"><canvas id="loadChart"></canvas></div>
+      <div class="chart-wrap"><canvas id="netChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Последние предупреждения этого узла</h2>
+    <div class="alerts-list" id="machineAlertsList"></div>
+  </div>
+
+  <script src="/static/machine.js"></script>
+</body>
+</html>
